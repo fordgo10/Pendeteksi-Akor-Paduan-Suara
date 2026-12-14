@@ -105,7 +105,7 @@ target_choice = st.sidebar.selectbox(
 
 # Sumber input audio: Unggah file atau Rekam langsung
 audio_source = None
-tab_upload, tab_record = st.tabs(["📁 Unggah File Audio", "🎙️ Rekam Langsung"])
+tab_upload, tab_record = st.tabs(["📁 Unggah File Audio", "🎙️ Rekam Langsung (Tidak direkomendasikan)"])
 
 with tab_upload:
     uploaded_file = st.file_uploader("Unggah file audio akor di sini (.wav / .mp3)...", type=["wav", "mp3"])
@@ -114,7 +114,7 @@ with tab_upload:
 
 with tab_record:
     recorded_audio = st.audio_input(
-        "Rekam akor paduan suara... (Tidak direkomendasikan)",
+        "Rekam akor paduan suara...",
         key=f"audio_recorder_{st.session_state.record_attempt}"
     )
     if recorded_audio is not None:
