@@ -29,11 +29,11 @@ def load_models():
 
     if not os.path.exists(vgg_path):
         with st.spinner("Mengunduh model VGG-16 dari Google Drive..."):
-            gdown.download(f"https://drive.google.com/uc?id={vgg_file_id}", vgg_path, quiet=False, fuzzy=True)
+            gdown.download(id=vgg_file_id, output=vgg_path, quiet=False)
 
     if not os.path.exists(mobilenet_path):
         with st.spinner("Mengunduh model MobileNetV2 dari Google Drive..."):
-            gdown.download(f"https://drive.google.com/uc?id={mobilenet_file_id}", mobilenet_path, quiet=False, fuzzy=True)
+            gdown.download(id=mobilenet_file_id, output=mobilenet_path, quiet=False)
 
     vgg_model = load_model(vgg_path) if os.path.exists(vgg_path) else None
     mobilenet_model = load_model(mobilenet_path) if os.path.exists(mobilenet_path) else None
