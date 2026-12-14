@@ -114,7 +114,7 @@ with tab_upload:
 
 with tab_record:
     recorded_audio = st.audio_input(
-        "Rekam suara akor paduan suara...",
+        "Rekam akor paduan suara... (Tidak direkomendasikan)",
         key=f"audio_recorder_{st.session_state.record_attempt}"
     )
     if recorded_audio is not None:
