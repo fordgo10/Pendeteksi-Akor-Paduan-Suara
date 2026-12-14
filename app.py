@@ -23,17 +23,17 @@ def load_models():
     vgg_path = "vgg16_choir_model.h5"
     mobilenet_path = "mobilenetv2_choir_model.h5"
 
-    # Ganti ID di bawah dengan FILE_ID dari link berbagi Google Drive masing-masing model
-    vgg_file_id = "17sIpuZ8bf5zmo3xT-ChHDw0jvITbd0D9"
-    mobilenet_file_id = "1gHX5v7Z_dOWkzCIMtXy8RLWMdJvpbJ-Z"
+    # Cek kembali di Google Drive mana ID untuk VGG-16 dan mana untuk MobileNetV2
+    vgg_file_id = "1gHX5v7Z_dOWkzCIMtXy8RLWMdJvpbJ-Z"
+    mobilenet_file_id = "17sIpuZ8bf5zmo3xT-ChHDw0jvITbd0D9"
 
-    if not os.path.exists(vgg_path) and "17sIpuZ8bf5zmo3xT-ChHDw0jvITbd0D9" not in vgg_file_id:
+    if not os.path.exists(vgg_path):
         with st.spinner("Mengunduh model VGG-16 dari Google Drive..."):
-            gdown.download(id=vgg_file_id, output=vgg_path, quiet=False)
+            gdown.download(f"https://drive.google.com/uc?id={vgg_file_id}", vgg_path, quiet=False, fuzzy=True)
 
-    if not os.path.exists(mobilenet_path) and "1gHX5v7Z_dOWkzCIMtXy8RLWMdJvpbJ-Z" not in mobilenet_file_id:
+    if not os.path.exists(mobilenet_path):
         with st.spinner("Mengunduh model MobileNetV2 dari Google Drive..."):
-            gdown.download(id=mobilenet_file_id, output=mobilenet_path, quiet=False)
+            gdown.download(f"https://drive.google.com/uc?id={mobilenet_file_id}", mobilenet_path, quiet=False, fuzzy=True)
 
     vgg_model = load_model(vgg_path) if os.path.exists(vgg_path) else None
     mobilenet_model = load_model(mobilenet_path) if os.path.exists(mobilenet_path) else None
